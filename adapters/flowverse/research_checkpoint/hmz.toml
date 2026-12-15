@@ -1,0 +1,11 @@
+format = "0"
+type = "flow"
+id = "research_checkpoint"
+name = "Research Checkpoint"
+description = "Compare group and sample weighting on a synthetic fixture, without model calls."
+url = "git+https://github.com/OWNER/research_checkpoint"
+
+[entries.research_checkpoint]
+function = "__init__:research_checkpoint"
+name = "Research Checkpoint"
+description = "Read-only synthetic MAE discrepancy report."
