@@ -55,4 +55,4 @@ your-project/
 
 这套流程不自动切换模型、不读取额度、不上传研究数据、不传递原聊天，也不能绕开平台的权限设置。公开版本只用虚构材料，发布前请确认署名和许可证。
 
-[Flowverse 适配](adapters/flowverse/README.md)是实验性草稿，未完成 CLI 端到端验证，也尚未提交上游。
+[独立 Research Checkpoint Flow](https://github.com/Passtar44/research-checkpoint-flow) 提供可直接运行的合成复核示例。[Flowverse 适配](adapters/flowverse/README.md)是实验性草稿，未完成 CLI 端到端验证，也尚未提交上游。
