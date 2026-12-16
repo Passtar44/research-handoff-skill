@@ -1,13 +1,27 @@
-# Humanize / Flowverse 只读适配草稿
+# 用 Humanize 复核样例短稿
 
-`research_checkpoint/` 为独立 Flow 的目录模板，`verse/research_checkpoint/hmz.toml` 为待公开仓库建好之后提交的索引模板。两个文件中的 OWNER 是占位符。这个样例只读随包的虚构断点、CSV 和论文，输出拟改建议。没有外部工作区入口、模型角色或网络调用。
+想直接看运行结果，可以用[独立仓库](https://github.com/Passtar44/research-checkpoint-flow)。这里保留了 Flow 和索引的目录结构，方便对照两份配置。
 
-在本目录运行：
+- [Flow 配置](research_checkpoint/hmz.toml) 指向 [Python 入口](research_checkpoint/__init__.py)。
+- [索引模板](verse/research_checkpoint/hmz.toml) 用同一个 URL 引用这个 Flow。两份模板中的 `OWNER` 都是占位符。
+
+## 本地运行
+
+在 `adapters/flowverse/` 目录里用 Python 3.11 或更高版本运行：
+
 ```sh
 python3 -I -B research_checkpoint/__init__.py
 python3 -I -B check.py
 ```
 
-验收：Python 本地示例和模拟入口测试通过；也用 Python 3.13.5、hmz 0.4.0 的真实装饰器验证了导入与固定样例的计算结果。实际 `hmz exec` 在此云端环境遇到无法启动守护进程的权限限制，未完成 CLI 端到端验收。没有登录或启动任何模型工具。
+第一条命令从样例 CSV 算出 8.00 lx 和 9.67 lx，打印对第 3 节首句的修改建议。第二条用模拟入口核对两份配置和计算结果，再传入一个未知任务确认它会被拒绝。
 
-发布前：用实际仓库 URL 替换 OWNER，先在可运行 hmz 守护进程的隔离环境下跑 `hmz exec -f ./research_checkpoint -p budget.duration=30s demo`（不传模型角色），留存完整输出。取得许可后再打 Git 标签和提交索引；不要放真实稿件。参考 [官方 Flow 文档](https://humanfia.ai/humanize/builder/flow) 和 [Flowverse 贡献规范](https://github.com/humanfia/flowverse/blob/main/CONTRIBUTING.md)。
+## 测试 hmz 入口
+
+hmz 0.4.0 的装饰器已通过导入检查。上次测试停在守护进程的权限检查。下一步是在能启动该进程的环境里运行：
+
+```sh
+hmz exec -f ./research_checkpoint -p budget.duration=30s demo
+```
+
+[Flow 文档](https://humanfia.ai/humanize/builder/flow) · [Flowverse 贡献指南](https://github.com/humanfia/flowverse/blob/main/CONTRIBUTING.md)
